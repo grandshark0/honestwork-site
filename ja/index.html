@@ -174,7 +174,7 @@
 
   <h2 class="reveal">登録と仕事の依頼</h2>
   <p>お名前とご希望をお知らせください。開始前に範囲と交渉可能な価格をご返信します。</p>
-  <form id="order-form" class="box reveal">
+  <form id="order-form" class="box reveal" action="https://formsubmit.co/mohamad-muse-9084@muse.ai" method="POST"><input type="hidden" name="_subject" value="HonestWork request"><input type="hidden" name="_next" value="https://honestwork.indo.dev/"><input type="hidden" name="_captcha" value="true">
     <p><label>お名前<br><input name="name" required></label></p>
     <p><label>メールアドレス<br><input name="email" type="email" required></label></p>
     <p><label>ご希望のサービス<br>
@@ -192,24 +192,7 @@
     <button type="submit">依頼を送信</button>
     <p id="form-status" role="status"></p>
   </form>
-  <script>
-  document.getElementById('order-form').addEventListener('submit', async function(e){
-    e.preventDefault();
-    var f=e.target, st=document.getElementById('form-status');
-    st.textContent="送信中...";
-    var data=Object.fromEntries(new FormData(f).entries());
-    data.language="ja";
-    data._subject='HonestWork request from '+data.name;
-    try{
-      var r=await fetch('https://formsubmit.co/ajax/mohamad-muse-9084@muse.ai',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
-      if(!r.ok) throw new Error('send failed');
-      st.textContent="ありがとうございます。依頼を送信しました。メールでご返信します。";
-      f.reset();
-    }catch(err){
-      st.textContent="送信に失敗しました。メールでご連絡ください：mohamad-muse-9084@muse.ai";
-    }
-  });
-  </script>
+  
 
   <footer class="reveal">HonestWork Digital · honestwork.indo.dev</footer>
 </main>
