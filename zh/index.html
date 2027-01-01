@@ -174,7 +174,7 @@
 
   <h2 class="reveal">注册并提交需求</h2>
   <p>告诉我们您是谁、需要什么。在开始之前，我们会回复工作范围和可协商的价格。</p>
-  <form id="order-form" class="box reveal">
+  <form id="order-form" class="box reveal" action="https://formsubmit.co/mohamad-muse-9084@muse.ai" method="POST"><input type="hidden" name="_subject" value="HonestWork request"><input type="hidden" name="_next" value="https://honestwork.indo.dev/"><input type="hidden" name="_captcha" value="true">
     <p><label>您的姓名<br><input name="name" required></label></p>
     <p><label>您的邮箱<br><input name="email" type="email" required></label></p>
     <p><label>您需要的服务<br>
@@ -192,24 +192,7 @@
     <button type="submit">发送需求</button>
     <p id="form-status" role="status"></p>
   </form>
-  <script>
-  document.getElementById('order-form').addEventListener('submit', async function(e){
-    e.preventDefault();
-    var f=e.target, st=document.getElementById('form-status');
-    st.textContent="发送中...";
-    var data=Object.fromEntries(new FormData(f).entries());
-    data.language="zh-CN";
-    data._subject='HonestWork request from '+data.name;
-    try{
-      var r=await fetch('https://formsubmit.co/ajax/mohamad-muse-9084@muse.ai',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
-      if(!r.ok) throw new Error('send failed');
-      st.textContent="谢谢——您的需求已发送，我们会通过邮件回复。";
-      f.reset();
-    }catch(err){
-      st.textContent="发送失败，请发邮件给我们：mohamad-muse-9084@muse.ai";
-    }
-  });
-  </script>
+  
 
   <footer class="reveal">HonestWork Digital · honestwork.indo.dev</footer>
 </main>
