@@ -45,6 +45,45 @@
     </ol>
   </div>
 
+
+  <h2>Register &amp; request work</h2>
+  <p>Tell us who you are and what you need. We reply with a scope and a negotiable price before anything starts.</p>
+  <form id="order-form" class="box">
+    <p><label>Your name<br><input name="name" required style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px"></label></p>
+    <p><label>Your email<br><input name="email" type="email" required style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px"></label></p>
+    <p><label>Service you need<br>
+      <select name="service" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px">
+        <option>Translation / localization / plain-language explanation</option>
+        <option>Product listings &amp; descriptions</option>
+        <option>Google Business Profile audit &amp; content</option>
+        <option>Spreadsheet cleanup &amp; dashboard</option>
+        <option>Newsletter / landing-page copy / social content</option>
+        <option>Competitor &amp; market research brief</option>
+        <option>Python automation</option>
+        <option>Custom request</option>
+      </select></label></p>
+    <p><label>What do you need done?<br><textarea name="details" rows="5" required style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px"></textarea></label></p>
+    <button type="submit" style="background:#1c2430;color:#fff;border:0;padding:12px 22px;border-radius:8px;cursor:pointer">Send request</button>
+    <p id="form-status" role="status"></p>
+  </form>
+  <script>
+  document.getElementById('order-form').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var f=e.target, st=document.getElementById('form-status');
+    st.textContent='Sending...';
+    var data=Object.fromEntries(new FormData(f).entries());
+    data._subject='HonestWork request from '+data.name;
+    try{
+      var r=await fetch('https://formsubmit.co/ajax/mohamad-muse-9084@muse.ai',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+      if(!r.ok) throw new Error('send failed');
+      st.textContent='Thank you — your request was sent. We will reply by email.';
+      f.reset();
+    }catch(err){
+      st.textContent='Sending failed. Please email us instead: mohamad-muse-9084@muse.ai';
+    }
+  });
+  </script>
+
   <footer>HonestWork Digital · honestwork.indo.dev</footer>
 </main>
 </body>
