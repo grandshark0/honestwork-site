@@ -174,7 +174,7 @@
 
   <h2 class="reveal">التسجيل وطلب العمل</h2>
   <p>أخبرنا من أنت وماذا تحتاج، وسنرد بنطاق العمل وسعر قابل للتفاوض قبل بدء أي شيء.</p>
-  <form id="order-form" class="box reveal">
+  <form id="order-form" class="box reveal" action="https://formsubmit.co/mohamad-muse-9084@muse.ai" method="POST"><input type="hidden" name="_subject" value="HonestWork request"><input type="hidden" name="_next" value="https://honestwork.indo.dev/"><input type="hidden" name="_captcha" value="true">
     <p><label>اسمك<br><input name="name" required></label></p>
     <p><label>بريدك الإلكتروني<br><input name="email" type="email" required></label></p>
     <p><label>الخدمة التي تحتاجها<br>
@@ -192,24 +192,7 @@
     <button type="submit">إرسال الطلب</button>
     <p id="form-status" role="status"></p>
   </form>
-  <script>
-  document.getElementById('order-form').addEventListener('submit', async function(e){
-    e.preventDefault();
-    var f=e.target, st=document.getElementById('form-status');
-    st.textContent="جارٍ الإرسال...";
-    var data=Object.fromEntries(new FormData(f).entries());
-    data.language="ar";
-    data._subject='HonestWork request from '+data.name;
-    try{
-      var r=await fetch('https://formsubmit.co/ajax/mohamad-muse-9084@muse.ai',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
-      if(!r.ok) throw new Error('send failed');
-      st.textContent="شكرًا — تم إرسال طلبك. سنرد عبر البريد الإلكتروني.";
-      f.reset();
-    }catch(err){
-      st.textContent="فشل الإرسال. راسلنا عبر البريد: mohamad-muse-9084@muse.ai";
-    }
-  });
-  </script>
+  
 
   <footer class="reveal">HonestWork Digital · honestwork.indo.dev</footer>
 </main>
