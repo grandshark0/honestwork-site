@@ -174,7 +174,7 @@
 
   <h2 class="reveal">Registrazione e richiesta di lavoro</h2>
   <p>Dicci chi sei e cosa ti serve. Rispondiamo con ambito e prezzo negoziabile prima di iniziare.</p>
-  <form id="order-form" class="box reveal">
+  <form id="order-form" class="box reveal" action="https://formsubmit.co/mohamad-muse-9084@muse.ai" method="POST"><input type="hidden" name="_subject" value="HonestWork request"><input type="hidden" name="_next" value="https://honestwork.indo.dev/"><input type="hidden" name="_captcha" value="true">
     <p><label>Il tuo nome<br><input name="name" required></label></p>
     <p><label>La tua e-mail<br><input name="email" type="email" required></label></p>
     <p><label>Servizio richiesto<br>
@@ -192,24 +192,7 @@
     <button type="submit">Invia richiesta</button>
     <p id="form-status" role="status"></p>
   </form>
-  <script>
-  document.getElementById('order-form').addEventListener('submit', async function(e){
-    e.preventDefault();
-    var f=e.target, st=document.getElementById('form-status');
-    st.textContent="Invio in corso...";
-    var data=Object.fromEntries(new FormData(f).entries());
-    data.language="it";
-    data._subject='HonestWork request from '+data.name;
-    try{
-      var r=await fetch('https://formsubmit.co/ajax/mohamad-muse-9084@muse.ai',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
-      if(!r.ok) throw new Error('send failed');
-      st.textContent="Grazie — la tua richiesta è stata inviata. Risponderemo via e-mail.";
-      f.reset();
-    }catch(err){
-      st.textContent="Invio fallito. Scrivici a: mohamad-muse-9084@muse.ai";
-    }
-  });
-  </script>
+  
 
   <footer class="reveal">HonestWork Digital · honestwork.indo.dev</footer>
 </main>
