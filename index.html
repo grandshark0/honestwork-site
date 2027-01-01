@@ -254,7 +254,7 @@
 
   <h2 class="reveal">Register &amp; request work</h2>
   <p>Tell us who you are and what you need. We reply with a scope and a negotiable price before anything starts.</p>
-  <form id="order-form" class="box reveal">
+  <form id="order-form" class="box reveal" action="https://formsubmit.co/mohamad-muse-9084@muse.ai" method="POST"><input type="hidden" name="_subject" value="HonestWork request"><input type="hidden" name="_next" value="https://honestwork.indo.dev/"><input type="hidden" name="_captcha" value="true">
     <p><label>Your name<br><input name="name" required></label></p>
     <p><label>Your email<br><input name="email" type="email" required></label></p>
     <p><label>Service you need<br>
@@ -272,24 +272,7 @@
     <button type="submit">Send request</button>
     <p id="form-status" role="status"></p>
   </form>
-  <script>
-  document.getElementById('order-form').addEventListener('submit', async function(e){
-    e.preventDefault();
-    var f=e.target, st=document.getElementById('form-status');
-    st.textContent="Sending...";
-    var data=Object.fromEntries(new FormData(f).entries());
-    data.language="en";
-    data._subject='HonestWork request from '+data.name;
-    try{
-      var r=await fetch('https://formsubmit.co/ajax/mohamad-muse-9084@muse.ai',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
-      if(!r.ok) throw new Error('send failed');
-      st.textContent="Thank you — your request was sent. We will reply by email.";
-      f.reset();
-    }catch(err){
-      st.textContent="Sending failed. Please email us instead: mohamad-muse-9084@muse.ai";
-    }
-  });
-  </script>
+  
 
   <footer class="reveal">HonestWork Digital · honestwork.indo.dev</footer>
 </main>
