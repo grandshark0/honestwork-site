@@ -174,7 +174,7 @@
 
   <h2 class="reveal">पंजीकरण और काम का अनुरोध</h2>
   <p>बताइए आप कौन हैं और आपको क्या चाहिए। कुछ भी शुरू होने से पहले हम दायरा और बातचीत योग्य कीमत भेजते हैं।</p>
-  <form id="order-form" class="box reveal">
+  <form id="order-form" class="box reveal" action="https://formsubmit.co/mohamad-muse-9084@muse.ai" method="POST"><input type="hidden" name="_subject" value="HonestWork request"><input type="hidden" name="_next" value="https://honestwork.indo.dev/"><input type="hidden" name="_captcha" value="true">
     <p><label>आपका नाम<br><input name="name" required></label></p>
     <p><label>आपका ईमेल<br><input name="email" type="email" required></label></p>
     <p><label>आवश्यक सेवा<br>
@@ -192,24 +192,7 @@
     <button type="submit">अनुरोध भेजें</button>
     <p id="form-status" role="status"></p>
   </form>
-  <script>
-  document.getElementById('order-form').addEventListener('submit', async function(e){
-    e.preventDefault();
-    var f=e.target, st=document.getElementById('form-status');
-    st.textContent="भेजा जा रहा है...";
-    var data=Object.fromEntries(new FormData(f).entries());
-    data.language="hi";
-    data._subject='HonestWork request from '+data.name;
-    try{
-      var r=await fetch('https://formsubmit.co/ajax/mohamad-muse-9084@muse.ai',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
-      if(!r.ok) throw new Error('send failed');
-      st.textContent="धन्यवाद — आपका अनुरोध भेज दिया गया है। हम ईमेल से जवाब देंगे।";
-      f.reset();
-    }catch(err){
-      st.textContent="भेजना विफल रहा। हमें ईमेल करें: mohamad-muse-9084@muse.ai";
-    }
-  });
-  </script>
+  
 
   <footer class="reveal">HonestWork Digital · honestwork.indo.dev</footer>
 </main>
