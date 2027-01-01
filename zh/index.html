@@ -138,6 +138,21 @@
     *,*::before,*::after{animation:none!important;transition:none!important}
     .reveal{opacity:1;transform:none}
   }
+
+  /* ---------- account / orders ---------- */
+  .auth-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+  .auth-actions button{flex:1 1 160px}
+  button.secondary{background:#fff;color:var(--teal-d);border:2px solid var(--teal);box-shadow:none}
+  #auth-status{margin:14px 0 0;font-weight:600;color:var(--teal-d);min-height:1.4em}
+  #auth-user{display:none;align-items:center;gap:14px;flex-wrap:wrap}
+  #auth-user button{padding:10px 22px;font-size:.98rem}
+  #my-orders{display:none}
+  ul.orders{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+  ul.orders li{background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:flex;gap:10px 22px;flex-wrap:wrap;justify-content:space-between}
+  ul.orders .o-service{font-weight:700}
+  ul.orders .o-meta{color:var(--muted)}
+  .mail-fallback{color:var(--muted)}
+  .mail-fallback a{color:var(--teal-d);font-weight:700}
 </style>
 </head>
 <body>
@@ -174,6 +189,23 @@
 
   <h2 class="reveal">注册并提交需求</h2>
   <p>告诉我们您是谁、需要什么。在开始之前，我们会回复工作范围和可协商的价格。</p>
+    <div class="box reveal" id="auth-box">
+    <h3 style="margin-top:0">您的账户</h3>
+    <p>创建免费账户，在这里发送和跟踪您的需求。</p>
+    <div id="auth-forms">
+      <p><label>您的邮箱<br><input id="auth-email" type="email" autocomplete="email" required></label></p>
+      <p><label>密码<br><input id="auth-password" type="password" autocomplete="current-password" required minlength="6"></label></p>
+      <div class="auth-actions">
+        <button type="button" id="btn-signup">创建账户</button>
+        <button type="button" id="btn-login" class="secondary">登录</button>
+      </div>
+    </div>
+    <div id="auth-user">
+      <span><strong>已登录：</strong> <span id="auth-user-email" dir="ltr"></span></span>
+      <button type="button" id="btn-logout" class="secondary">退出登录</button>
+    </div>
+    <p id="auth-status" role="status" aria-live="polite"></p>
+  </div>
   <form id="order-form" class="box reveal" action="mailto:mohamad-muse-9084@muse.ai?subject=HonestWork%20request" method="POST" enctype="text/plain">
     <p><label>您的姓名<br><input name="name" required></label></p>
     <p><label>您的邮箱<br><input name="email" type="email" required></label></p>
@@ -190,8 +222,15 @@
       </select></label></p>
     <p><label>您需要完成什么工作？<br><textarea name="details" rows="5" required></textarea></label></p>
     <button type="submit">发送需求</button>
-    <p id="form-status" role="status"></p>
+    <p class="mail-fallback">请先创建账户或登录——或给我们发邮件： <a href="mailto:mohamad-muse-9084@muse.ai">mohamad-muse-9084@muse.ai</a></p>
+    <p id="form-status" role="status" aria-live="polite"></p>
   </form>
+  <section id="my-orders" class="box" aria-live="polite">
+    <h3 style="margin-top:0">我的需求</h3>
+    <p id="orders-empty">暂无需求。</p>
+    <ul class="orders" id="orders-list"></ul>
+  </section>
+
   
 
   <footer class="reveal">HonestWork Digital · honestwork.indo.dev</footer>
@@ -209,6 +248,82 @@
       });
     },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
     els.forEach(function(e){io.observe(e)});
+  })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+  (function(){
+    var MSG={"confirm": "账户已创建。请查收邮箱并确认，然后登录。", "welcome": "欢迎！您已登录。", "loginFirst": "请先创建账户或登录——或给我们发邮件：", "success": "已收到需求。谢谢！我们会回复工作范围和可商议的价格。", "error": "发送失败。请重试或发邮件：", "authErr": "出现问题。请检查邮箱和密码后重试。", "sending": "发送中…", "none": "暂无需求。", "status": "状态", "date": "日期"};
+    var LANG=document.documentElement.lang||'en';
+    var sb=window.supabase.createClient('https://ktkanulnomtfzqpyjwvh.supabase.co','sb_publishable_9EztMjiQBk-JkEDr9CdR9A_02iagzSm');
+    var user=null;
+    var $=function(id){return document.getElementById(id)};
+    function setAuth(msg){$('auth-status').textContent=msg||''}
+    function setForm(msg){$('form-status').textContent=msg||''}
+    function renderUser(){
+      var logged=!!user;
+      $('auth-forms').style.display=logged?'none':'';
+      $('auth-user').style.display=logged?'flex':'none';
+      $('my-orders').style.display=logged?'block':'none';
+      if(logged){
+        $('auth-user-email').textContent=user.email||'';
+        var em=document.querySelector('#order-form input[name="email"]');
+        if(em&&!em.value)em.value=user.email||'';
+        loadOrders();
+      }
+    }
+    function loadOrders(){
+      if(!user)return;
+      sb.from('orders').select('service,status,created_at').order('created_at',{ascending:false}).then(function(res){
+        var list=$('orders-list');list.innerHTML='';
+        var rows=(res&&res.data)||[];
+        $('orders-empty').style.display=rows.length?'none':'';
+        rows.forEach(function(r){
+          var li=document.createElement('li');
+          var a=document.createElement('span');a.className='o-service';a.textContent=r.service||'';
+          var b=document.createElement('span');b.className='o-meta';
+          var d=r.created_at?new Date(r.created_at).toLocaleDateString(LANG):'';
+          b.textContent=MSG.status+': '+(r.status||'')+(d?' · '+MSG.date+': '+d:'');
+          li.appendChild(a);li.appendChild(b);list.appendChild(li);
+        });
+      });
+    }
+    function creds(){return{email:$('auth-email').value.trim(),password:$('auth-password').value}}
+    $('btn-signup').addEventListener('click',function(){
+      var c=creds();if(!c.email||!c.password){setAuth(MSG.authErr);return}
+      setAuth(MSG.sending);
+      sb.auth.signUp({email:c.email,password:c.password,options:{emailRedirectTo:window.location.href}}).then(function(res){
+        if(res.error){setAuth(MSG.authErr);return}
+        setAuth(res.data&&res.data.session?MSG.welcome:MSG.confirm);
+      });
+    });
+    $('btn-login').addEventListener('click',function(){
+      var c=creds();if(!c.email||!c.password){setAuth(MSG.authErr);return}
+      setAuth(MSG.sending);
+      sb.auth.signInWithPassword(c).then(function(res){
+        if(res.error){setAuth(MSG.authErr);return}
+        setAuth(MSG.welcome);
+      });
+    });
+    $('btn-logout').addEventListener('click',function(){sb.auth.signOut().then(function(){setAuth('')})});
+    sb.auth.getSession().then(function(res){user=res.data.session?res.data.session.user:null;renderUser()});
+    sb.auth.onAuthStateChange(function(_e,session){user=session?session.user:null;renderUser()});
+    $('order-form').addEventListener('submit',function(ev){
+      ev.preventDefault();
+      if(!user){setForm(MSG.loginFirst+' mohamad-muse-9084@muse.ai');$('auth-box').scrollIntoView({behavior:'smooth',block:'center'});return}
+      var f=ev.target;
+      setForm(MSG.sending);
+      sb.from('orders').insert({
+        name:f.elements['name'].value.trim(),
+        email:f.elements['email'].value.trim(),
+        service:f.elements['service'].value,
+        details:f.elements['details'].value.trim(),
+        language:LANG
+      }).then(function(res){
+        if(res.error){setForm(MSG.error+' mohamad-muse-9084@muse.ai');return}
+        setForm(MSG.success);f.elements['details'].value='';loadOrders();
+      });
+    });
   })();
   </script>
 </body>
